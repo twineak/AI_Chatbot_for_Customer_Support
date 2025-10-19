@@ -1,0 +1,53 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good afternoon"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hi there \u2014 how can I assist?"
+      ]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "order status",
+        "where is my order",
+        "track my order",
+        "order tracking"
+      ],
+      "responses": [
+        "You can check your order status in your account under Orders. Can you share your order ID?"
+      ]
+    },
+    {
+      "tag": "returns",
+      "patterns": [
+        "return",
+        "refund",
+        "how to return",
+        "refund policy"
+      ],
+      "responses": [
+        "Our return policy is 30 days. Would you like me to open a return request?"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thx"
+      ],
+      "responses": [
+        "You're welcome! Anything else I can help with?"
+      ]
+    }
+  ]
+}

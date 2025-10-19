@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AI Support Chat</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 2rem; background:#f7f7f7; }
+      .chat { max-width:700px; margin:0 auto; background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+      .messages { height: 400px; overflow:auto; border:1px solid #eee; padding:0.5rem; margin-bottom:0.5rem;}
+      .msg { margin:0.5rem 0; }
+      .user { text-align:right; color:#111; }
+      .bot { text-align:left; color:#0066cc; }
+      form { display:flex; gap:8px; }
+      input[type=text] { flex:1; padding:0.5rem; border-radius:4px; border:1px solid #ddd;}
+      button { padding:0.5rem 1rem; border-radius:4px; border:none; background:#0066cc; color:white; }
+    </style>
+  </head>
+  <body>
+    <div class="chat">
+      <h2>Customer Support Chat</h2>
+      <div class="messages" id="messages"></div>
+      <form id="chatform" onsubmit="return sendMessage();">
+        <input id="msg" type="text" placeholder="Write your message..." autocomplete="off"/>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    
+    <script>
+      const messagesEl = document.getElementById('messages');
+
+      function append(role, text) {
+        const d = document.createElement('div');
+        d.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+        d.textContent = (role === 'user' ? 'You: ' : 'Bot: ') + text;
+        messagesEl.appendChild(d);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      async function sendMessage(event) {
+        event.preventDefault();
+        const input = document.getElementById('msg');
+        const text = input.value.trim();
+        if (!text) return;
+        append('user', text);
+        input.value = '';
+
+        try {
+          const resp = await fetch('/api/chat/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+          });
+
+          // try parse JSON (server should return JSON)
+          const data = await resp.json();
+
+          // If server returned an error field, show it
+          if (data.error) {
+            append('bot', 'Server error: ' + data.error);
+            return;
+          }
+
+          if (data.reply) {
+            append('bot', data.reply);
+          } else {
+            append('bot', 'Unexpected server response.');
+          }
+        } catch (err) {
+          append('bot', 'Network or parsing error. See browser console.');
+          console.error('Fetch error:', err);
+        }
+      }
+
+      document.getElementById('chatform').addEventListener('submit', sendMessage);
+
+      window.addEventListener('DOMContentLoaded', () => {
+        append('bot', '👋 Hello! I’m your AI Support Assistant. How can I help you today?');
+      });
+    </script>
+
+  </body>
+</html>

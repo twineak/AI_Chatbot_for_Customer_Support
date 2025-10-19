@@ -1,0 +1,18 @@
+[
+  {
+    "model": "chatbot.faq",
+    "pk": 1,
+    "fields": {
+      "question": "How long does delivery take?",
+      "answer": "Delivery typically takes 3-7 business days."
+    }
+  },
+  {
+    "model": "chatbot.faq",
+    "pk": 2,
+    "fields": {
+      "question": "What is your return policy?",
+      "answer": "You can return items within 30 days for a full refund."
+    }
+  }
+]

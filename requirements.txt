@@ -1,0 +1,5 @@
+Django>=4.2
+nltk>=3.8
+# Optional — uncomment if you want transformer-based responses (may require large downloads & torch)
+transformers>=4.0
+torch>=1.13

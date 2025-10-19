@@ -1,0 +1,1 @@
+Edit chatbot/intents.json to add more intents, patterns and responses.
